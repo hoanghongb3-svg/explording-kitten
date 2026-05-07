@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💥 Mèo Nổ - Quản Lý Trận Đấu</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#14091f; --surface:#1d1030; --card:#241438; --card2:#2c1a45;
+  --accent:#ff6b35; --a2:#ffd23f; --a3:#06ffa5; --a4:#ff4d6d;
+  --text:#f0e6ff; --muted:#9b8bb4; --border:rgba(255,255,255,0.08);
+  --r:12px; --rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(120,40,200,.3),transparent),
+  radial-gradient(ellipse 60% 40% at 80% 80%,rgba(255,107,53,.12),transparent)}
+h1,h2,.lilita{font-family:'Lilita One',cursive}
+.hdr{text-align:center;padding:2rem 1rem 0.5rem}
+.hdr h1{font-size:clamp(1.8rem,6vw,3.2rem);background:linear-gradient(135deg,#ff6b35,#ffd23f,#ff4d6d);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;line-height:1.1}
+.hdr .sub{color:var(--muted);font-size:.9rem;margin-top:.3rem;font-weight:700}
+.bomb{font-size:1.8rem;animation:pulse 2s infinite;display:inline-block}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.tabs{display:flex;gap:5px;padding:0 1rem;max-width:960px;margin:1.25rem auto 0;flex-wrap:wrap}
+.tab-btn{flex:1;min-width:90px;padding:9px 12px;background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--rs);color:var(--muted);font-family:'Nunito',sans-serif;font-size:.82rem;
+  font-weight:800;cursor:pointer;transition:all .2s;text-align:center}
+.tab-btn:hover{background:var(--card2);color:var(--text)}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--a4));border-color:transparent;color:#fff}
+.main{max-width:960px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.sec{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1.1rem}
+.sec-title{font-size:1rem;font-weight:900;color:var(--a2);margin-bottom:.9rem;display:flex;align-items:center;gap:8px}
+.pc-row{display:flex;align-items:center;gap:12px;margin-bottom:1.1rem;flex-wrap:wrap}
+.pc-row label{font-weight:800;font-size:.9rem;color:var(--muted)}
+.cbts{display:flex;gap:6px;flex-wrap:wrap}
+.cbt{width:36px;height:36px;border-radius:50%;background:var(--card2);border:1.5px solid var(--border);
+  color:var(--text);font-weight:900;font-size:.95rem;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif}
+.cbt:hover{background:var(--accent);border-color:var(--accent)}
+.cbt.active{background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px rgba(255,107,53,.5)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.piw{display:flex;align-items:center;gap:8px;background:var(--card2);border:1.5px solid var(--border);
+  border-radius:var(--rs);padding:8px 10px;transition:border-color .2s}
+.piw:focus-within{border-color:var(--accent)}
+.pav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:900;flex-shrink:0}
+.piw input{background:transparent;border:none;outline:none;color:var(--text);font-family:'Nunito',sans-serif;
+  font-size:.88rem;font-weight:700;width:100%}
+.piw input::placeholder{color:var(--muted);font-weight:600}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px}
+.ci{background:var(--card2);border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:9px 10px;display:flex;align-items:center;gap:9px}
+.cion{width:34px;height:34px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-weight:900;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-desc{font-size:.72rem;color:var(--muted);margin-top:1px;line-height:1.3}
+.ci-tag{font-size:.65rem;padding:1px 6px;border-radius:20px;margin-top:3px;display:inline-block;font-weight:800}
+.cq{display:flex;align-items:center;gap:5px}
+.qb{width:22px;height:22px;border-radius:50%;background:var(--card);border:1px solid var(--border);
+  color:var(--text);font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-weight:900;transition:all .15s;font-family:'Nunito',sans-serif}
+.qb:hover{background:var(--accent);border-color:var(--accent)}
+.qv{font-weight:900;font-size:.95rem;min-width:18px;text-align:center}
+.grp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.grp-btn{padding:6px 14px;border-radius:50px;background:var(--card2);border:1.5px solid var(--border);
+  color:var(--muted);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .2s}
+.grp-btn:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.grp-btn.active{border-color:var(--a2);color:var(--a2);background:rgba(255,210,63,.08)}
+.btn-p{display:block;width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),var(--a4));
+  border:none;border-radius:var(--r);color:#fff;font-family:'Lilita One',cursive;font-size:1.15rem;
+  cursor:pointer;transition:all .2s;letter-spacing:.5px;margin-top:.9rem}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,77,109,.4)}
+.btn-p:active{transform:translateY(0)}
+.btn-s{padding:9px 18px;background:var(--card2);border:1.5px solid var(--border);border-radius:var(--rs);
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;transition:all .2s}
+.btn-s:hover{background:var(--card);border-color:var(--accent);color:var(--accent)}
+.ghdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem}
+.rbadge{background:linear-gradient(135deg,var(--accent),var(--a4));padding:5px 14px;border-radius:50px;font-weight:900;font-size:.85rem}
+.dbadges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dbadge{background:var(--card2);border:1.5px solid var(--border);padding:5px 12px;border-radius:50px;font-size:.8rem;font-weight:800}
+.dbadge.bm{border-color:#ff4d6d;color:#ff4d6d}
+.dbadge.gr{border-color:var(--a3);color:var(--a3)}
+.tp{background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(255,77,109,.08));
+  border:2px solid rgba(255,107,53,.35);border-radius:var(--r);padding:1.1rem 1.4rem;
+  margin-bottom:1.1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.turn-lbl{font-size:.75rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.turn-nm{font-size:1.35rem;font-family:'Lilita One',cursive;color:var(--a2)}
+.turn-ex{font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.6}
+.tmr-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tmr-disp{font-family:'Lilita One',cursive;font-size:2rem;color:var(--a2);min-width:76px;text-align:center;transition:color .3s}
+.tmr-disp.urg{color:#ff4d6d;animation:flash .5s infinite alternate}
+@keyframes flash{from{opacity:1}to{opacity:.5}}
+.tmr-btns{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tmr-btn{padding:5px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--card2);
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .2s}
+.tmr-btn:hover{background:var(--accent);border-color:var(--accent)}
+.tmr-btn.run{background:var(--a4);border-color:var(--a4)}
+select.tmr-sel{background:var(--card2);border:1.5px solid var(--border);color:var(--text);
+  padding:5px 8px;border-radius:var(--rs);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer}
+.pgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin-bottom:1.1rem}
+.pc{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:12px;transition:all .2s;position:relative}
+.pc.cur{border-color:var(--a2);box-shadow:0 0 16px rgba(255,210,63,.25)}
+.pc.eli{opacity:.4;pointer-events:none;border-color:transparent}
+.pc.eli::after{content:'💀 BỊ LOẠI';position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-weight:900;font-size:.8rem;color:#ff4d6d;background:rgba(0,0,0,.5);
+  border-radius:calc(var(--r) - 2px);letter-spacing:1px}
+.pt{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.pbav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;flex-shrink:0}
+.pnm{font-weight:900;font-size:.9rem;flex:1;line-height:1.2}
+.crown{font-size:.9rem;animation:bounce .6s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.pstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px}
+.stb{background:var(--card2);border-radius:6px;padding:5px 4px;text-align:center}
+.stl{font-size:.62rem;color:var(--muted);font-weight:800}
+.stv{font-size:.95rem;font-weight:900}
+.pacts{display:flex;gap:4px;flex-wrap:wrap}
+.ab{flex:1;min-width:52px;padding:5px 6px;border-radius:var(--rs);border:1.5px solid var(--border);
+  background:var(--card2);color:var(--text);font-family:'Nunito',sans-serif;font-size:.7rem;
+  font-weight:800;cursor:pointer;transition:all .2s;text-align:center}
+.ab:hover{filter:brightness(1.3)}
+.stk-badge{background:rgba(255,77,109,.2);border:1px solid #ff4d6d;color:#ff4d6d;
+  border-radius:4px;font-size:.65rem;font-weight:900;padding:1px 5px;display:inline-block;margin-top:2px}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-bottom:1.1rem}
+.acard{background:var(--card);border:2px solid var(--border);border-radius:var(--r);
+  padding:12px;cursor:pointer;transition:all .2s;text-align:center}
+.acard:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+.acard:active{transform:translateY(0)}
+.acard-icon{font-size:1.8rem;display:block;margin-bottom:6px}
+.acard-name{font-size:.78rem;font-weight:900;margin-bottom:3px}
+.acard-desc{font-size:.68rem;color:var(--muted);line-height:1.3}
+.logw{background:var(--card2);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:.9rem 1.1rem;margin-bottom:1.1rem;max-height:200px;overflow-y:auto}
+.log-ttl{font-size:.78rem;font-weight:900;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.le{display:flex;align-items:flex-start;gap:7px;padding:4px 0;border-bottom:1px solid var(--border);font-size:.82rem;line-height:1.4}
+.le:last-child{border-bottom:none}
+.lt{color:var(--muted);font-size:.7rem;white-space:nowrap;font-weight:700;flex-shrink:0;margin-top:1px}
+.li{font-size:.9rem;flex-shrink:0}
+.lx{flex:1}.lx .hi{color:var(--a2);font-weight:800}.lx .dn{color:#ff4d6d;font-weight:800}.lx .ok{color:var(--a3);font-weight:800}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.rc{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:12px;transition:border-color .2s}
+.rc:hover{border-color:rgba(255,255,255,.18)}
+.rch{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.rib{width:40px;height:40px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.rct{font-weight:900;font-size:.88rem}
+.rcq{font-size:.73rem;color:var(--muted);margin-top:1px}
+.rcd{font-size:.78rem;color:var(--muted);line-height:1.5}
+.exp-tag{font-size:.62rem;padding:1px 6px;border-radius:20px;background:rgba(123,97,255,.2);
+  color:#7b61ff;border:1px solid rgba(123,97,255,.4);font-weight:900;display:inline-block;margin-top:3px}
+.flow-sec{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:1.1rem 1.4rem;margin-bottom:1.1rem}
+.flow-step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.flow-step:last-child{border-bottom:none}
+.sn{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--a4));
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;flex-shrink:0}
+.st{flex:1;font-size:.85rem;line-height:1.5;padding-top:3px}.st strong{color:var(--a2)}
+.hempty{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem}
+.hlist{display:flex;flex-direction:column;gap:9px}
+.hi-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 1.1rem}
+.hi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;flex-wrap:wrap;gap:7px}
+.hw-badge{background:linear-gradient(135deg,var(--accent),var(--a4));padding:3px 11px;border-radius:50px;font-size:.78rem;font-weight:900}
+.hm{font-size:.75rem;color:var(--muted);font-weight:700}
+.hps{display:flex;flex-wrap:wrap;gap:5px}
+.hpt{padding:2px 9px;border-radius:50px;font-size:.72rem;font-weight:800;border:1px solid var(--border)}
+.hpt.win{background:rgba(255,210,63,.12);border-color:var(--a2);color:var(--a2)}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;
+  align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.mo.open{display:flex}
+.mbox{background:var(--card);border:2px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:2rem;max-width:400px;width:92%;text-align:center;animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.micon{font-size:3.5rem;display:block;margin-bottom:.8rem}
+.mtit{font-size:1.4rem;margin-bottom:.4rem;font-family:'Lilita One',cursive}
+.msub{color:var(--muted);font-size:.85rem;margin-bottom:1.25rem;line-height:1.5}
+.macts{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.mby{padding:9px 20px;background:#ff4d6d;border:none;border-radius:var(--rs);color:#fff;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:.9rem;cursor:pointer;transition:all .2s}
+.mby:hover{filter:brightness(1.2)}
+.mbn{padding:9px 20px;background:var(--card2);border:1.5px solid var(--border);border-radius:var(--rs);
+  color:var(--text);font-family:'Nunito',sans-serif;font-weight:900;font-size:.9rem;cursor:pointer;transition:all .2s}
+.mbn:hover{background:var(--card)}
+.cfp{position:fixed;width:9px;height:9px;animation:cf 3s ease-in forwards;border-radius:2px;pointer-events:none;z-index:999}
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px}
+@media(max-width:500px){.pgg{grid-template-columns:1fr 1fr}.tab-btn{font-size:.72rem;padding:7px 8px}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div><span class="bomb">💥</span> <span class="bomb" style="animation-delay:.4s">🐱</span> <span class="bomb" style="animation-delay:.8s">💥</span></div>
+  <h1>MÈO NỔ</h1>
+  <p class="sub">Quản lý trận đấu · Full bản mở rộng · Tối đa 8 người</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('setup')">⚙️ Cài Đặt</button>
+  <button class="tab-btn" onclick="switchTab('game')">🎮 Trận Đấu</button>
+  <button class="tab-btn" onclick="switchTab('rules')">📖 Luật Chơi</button>
+  <button class="tab-btn" onclick="switchTab('history')">📜 Lịch Sử</button>
+</div>
+
+<div class="main">
+
+<div class="tab-panel active" id="panel-setup">
+  <div class="sec">
+    <div class="sec-title">👥 Người Chơi</div>
+    <div class="pc-row"><label>Số người:</label><div class="cbts" id="cnt-btns"></div></div>
+    <div class="pg" id="pl-grid"></div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">🃏 Cấu Hình Bộ Bài</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem">Lọc theo nhóm bên dưới. Số lượng tự động cập nhật theo số người chơi.</div>
+    <div class="grp-tabs" id="grp-tabs"></div>
+    <div class="cg" id="cards-grid"></div>
+  </div>
+  <button class="btn-p" onclick="startGame()">💥 BẮT ĐẦU TRẬN ĐẤU</button>
+</div>
+
+<div class="tab-panel" id="panel-game">
+  <div id="game-content">
+    <div style="text-align:center;padding:3rem;color:var(--muted)"><div style="font-size:3rem">🐱</div><p style="margin-top:1rem;font-weight:800">Hãy cài đặt trận đấu trước!</p></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="panel-rules">
+  <div class="sec"><div class="sec-title">🎯 Mục Tiêu</div>
+    <p style="font-size:.87rem;line-height:1.65;color:var(--muted)">Người thắng là người <strong style="color:var(--text)">sống sót cuối cùng</strong>. Tránh bốc phải 💣 Mèo Nổ — hoặc dùng 🛡️ Bùa Hóa Giải để vô hiệu hóa nó. Các lá bài hành động giúp bạn né, trộm, hoặc phá chiến lược đối thủ.</p>
+  </div>
+  <div class="flow-sec">
+    <div class="sec-title">🔄 Lượt Chơi</div>
+    <div>
+      <div class="flow-step"><div class="sn">1</div><div class="st">Bạn có thể <strong>đánh 0 hoặc nhiều lá bài</strong> từ tay lên bàn trước khi bốc.</div></div>
+      <div class="flow-step"><div class="sn">2</div><div class="st"><strong>Bốc 1 lá bài</strong> từ đầu bộ bài (trừ khi dùng Bỏ Qua / Tấn Công / Bốc Đáy).</div></div>
+      <div class="flow-step"><div class="sn">3</div><div class="st">Nếu bốc 💣 <strong>Mèo Nổ</strong>: phải đánh ngay 🛡️ Bùa Hóa Giải hoặc bị loại!</div></div>
+      <div class="flow-step"><div class="sn">4</div><div class="st">Sau khi dùng Bùa, chèn lại Mèo Nổ vào bộ bài ở <strong>vị trí bí mật</strong> tùy ý.</div></div>
+      <div class="flow-step"><div class="sn">5</div><div class="st"><strong>Ngoại lệ Mèo Nịnh Hót:</strong> Nếu đang giữ lá này, bạn được phép cầm Mèo Nổ trên tay mà không bị loại!</div></div>
+      <div class="flow-step"><div class="sn">6</div><div class="st">Lượt chuyển sang người tiếp theo (theo chiều đang chơi).</div></div>
+    </div>
+  </div>
+  <div class="sec-title" style="padding:0 0 .75rem">🃏 Tất Cả Lá Bài</div>
+  <div class="rg" id="rules-grid"></div>
+</div>
+
+<div class="tab-panel" id="panel-history">
+  <div class="sec">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
+      <div class="sec-title" style="margin:0">📜 Lịch Sử Trận Đấu</div>
+      <button class="btn-s" onclick="clearHistory()">🗑️ Xóa tất cả</button>
+    </div>
+    <div id="hist-content"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- MODALS -->
+<div class="mo" id="mo-explode">
+  <div class="mbox">
+    <span class="micon">💣</span>
+    <div class="mtit">MÈO NỔ!</div>
+    <div class="msub" id="mo-exp-txt"></div>
+    <div class="macts">
+      <button class="mby" onclick="confirmElim()">💀 Bị Loại</button>
+      <button class="mbn" onclick="confirmDefuse()">🛡️ Dùng Bùa Hóa Giải</button>
+    </div>
+  </div>
+</div>
+<div class="mo" id="mo-winner">
+  <div class="mbox">
+    <span class="micon">🏆</span>
+    <div class="mtit" id="mo-win-nm" style="background:linear-gradient(135deg,#ffd23f,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Lilita One',cursive"></div>
+    <div class="msub">🎉 Người sống sót cuối cùng! Chiến thắng vẻ vang!</div>
+    <div class="macts">
+      <button class="mby" style="background:linear-gradient(135deg,var(--accent),var(--a4))" onclick="resetGame()">🔄 Trận Mới</button>
+      <button class="mbn" onclick="closeM('mo-winner')">📊 Xem Kết Quả</button>
+    </div>
+  </div>
+</div>
+<div class="mo" id="mo-reset">
+  <div class="mbox">
+    <span class="micon">⚠️</span>
+    <div class="mtit">Đặt Lại Trận?</div>
+    <div class="msub">Tiến trình hiện tại sẽ mất. Tiếp tục?</div>
+    <div class="macts">
+      <button class="mby" onclick="doReset()">Đặt Lại</button>
+      <button class="mbn" onclick="closeM('mo-reset')">Hủy</button>
+    </div>
+  </div>
+</div>
+<div class="mo" id="mo-attack">
+  <div class="mbox">
+    <span class="micon">🎯</span>
+    <div class="mtit">Tấn Công Chỉ Định</div>
+    <div class="msub">Chọn người chơi bị buộc bốc 2 lần:</div>
+    <div id="mo-atk-list" style="display:flex;flex-direction:column;gap:7px;margin-bottom:1rem"></div>
+    <button class="mbn" onclick="closeM('mo-attack')">Hủy</button>
+  </div>
+</div>
+
+<script>
+const COLORS=[
+  {bg:'#ff6b35',fg:'#fff'},{bg:'#ffd23f',fg:'#1a0a2e'},{bg:'#06ffa5',fg:'#1a0a2e'},
+  {bg:'#ff4d6d',fg:'#fff'},{bg:'#7b61ff',fg:'#fff'},{bg:'#06d6a0',fg:'#1a0a2e'},
+  {bg:'#c77dff',fg:'#fff'},{bg:'#f77f00',fg:'#fff'}
+];
+
+const CARDS=[
+  {id:'bomb',name:'💣 Mèo Nổ',icon:'💣',color:'#ff4d6d',desc:'Bốc lá này = bị loại ngay! Trừ khi có Bùa Hóa Giải hoặc đang giữ Mèo Nịnh Hót.',qty:4,group:'special'},
+  {id:'defuse',name:'🛡️ Bùa Hóa Giải',icon:'🛡️',color:'#06ffa5',desc:'Vô hiệu hóa 1 Mèo Nổ. Chèn lại vào bộ bài ở vị trí bí mật tùy ý.',qty:6,group:'special'},
+  {id:'skip',name:'⏭️ Bỏ Qua',icon:'⏭️',color:'#ffd23f',desc:'Kết thúc lượt mà không cần bốc bài. Nếu đang bị tấn công, chỉ thoát 1 lần.',qty:4,group:'action'},
+  {id:'future',name:'🔮 Xem Tương Lai',icon:'🔮',color:'#7b61ff',desc:'Nhìn bí mật 3 lá trên cùng của bộ bài mà không thay đổi thứ tự.',qty:5,group:'action'},
+  {id:'shuffle',name:'🔀 Trộn Bài',icon:'🔀',color:'#ff6b35',desc:'Trộn ngẫu nhiên toàn bộ bộ bài. Có thể làm xáo trộn vị trí Mèo Nổ.',qty:4,group:'action'},
+  {id:'favor',name:'🙏 Xin Ân Huệ',icon:'🙏',color:'#06d6a0',desc:'Buộc 1 người chơi khác trao cho bạn 1 lá bài bất kỳ tùy ý của họ.',qty:4,group:'action'},
+  {id:'nope',name:'🚫 Không!',icon:'🚫',color:'#ef233c',desc:'Hủy hành động vừa đánh của người khác. Không dùng được cho Mèo Nổ hay Bùa HG.',qty:5,group:'action'},
+  {id:'attack',name:'⚔️ Tấn Công',icon:'⚔️',color:'#ff4d6d',desc:'Kết thúc lượt không bốc bài, buộc người kế tiếp bốc 2 lần trong lượt của họ.',qty:4,group:'action'},
+  {id:'cat_taco',name:'🌮 Mèo Taco',icon:'🌮',color:'#c77dff',desc:'Ghép 2 lá giống nhau để cướp 1 bài ngẫu nhiên từ tay người chơi khác.',qty:4,group:'cat'},
+  {id:'cat_melon',name:'🍉 Mèo Dưa Hấu',icon:'🍉',color:'#06ffa5',desc:'Ghép 2 lá giống nhau để cướp 1 bài ngẫu nhiên từ tay người chơi khác.',qty:4,group:'cat'},
+  {id:'cat_potato',name:'🥔 Mèo Khoai',icon:'🥔',color:'#ffd23f',desc:'Ghép 2 lá giống nhau để cướp 1 bài ngẫu nhiên từ tay người chơi khác.',qty:4,group:'cat'},
+  {id:'cat_rainbow',name:'🌈 Mèo Cầu Vồng',icon:'🌈',color:'#ff6b35',desc:'Ghép 3 lá cùng loại để yêu cầu 1 bài cụ thể từ đống bỏ.',qty:4,group:'cat'},
+  {id:'cat_beard',name:'🧔 Mèo Râu',icon:'🧔',color:'#7b61ff',desc:'Ghép 2 lá giống nhau để cướp 1 bài ngẫu nhiên từ tay người chơi khác.',qty:4,group:'cat'},
+  {id:'streaking',name:'😻 Mèo Nịnh Hót',icon:'😻',color:'#ff4d6d',desc:'[MR] Khi đang giữ lá này, bạn được phép cầm Mèo Nổ trên tay mà không bị loại!',qty:1,group:'expand'},
+  {id:'alter_future',name:'✏️ Thay Đổi Tương Lai',icon:'✏️',color:'#7b61ff',desc:'[MR] Xem 3 lá trên cùng rồi sắp xếp lại chúng theo thứ tự bất kỳ bạn muốn.',qty:4,group:'expand'},
+  {id:'bottom_draw',name:'⬇️ Bốc Từ Đáy',icon:'⬇️',color:'#06ffa5',desc:'[MR] Thay vì bốc từ trên, bốc lá dưới cùng của bộ bài.',qty:3,group:'expand'},
+  {id:'targeted_atk',name:'🎯 Tấn Công Chỉ Định',icon:'🎯',color:'#ff4d6d',desc:'[MR] Giống Tấn Công nhưng bạn chọn cụ thể người nào phải bốc 2 lần.',qty:3,group:'expand'},
+  {id:'bury',name:'⚰️ Chôn Vùi',icon:'⚰️',color:'#888',desc:'[MR] Bốc bài nhưng chèn lá đó vào vị trí bất kỳ trong bộ bài thay vì giữ.',qty:3,group:'expand'},
+  {id:'reverse',name:'🔁 Đảo Chiều',icon:'🔁',color:'#ffd23f',desc:'[MR] Đảo ngược chiều lượt chơi (kim đồng hồ ↔ ngược chiều). Kết thúc lượt.',qty:3,group:'expand'},
+  {id:'garbage',name:'🗑️ Thu Gom Rác',icon:'🗑️',color:'#888',desc:'[MR] Lấy tất cả lá từ đống bỏ vào tay. Mọi người biết bạn đang cầm gì!',qty:2,group:'expand'},
+  {id:'cat_feral',name:'😈 Mèo Hoang',icon:'😈',color:'#888',desc:'[MR] Bài Mèo đặc biệt — có thể ghép với BẤT KỲ bài Mèo nào khác.',qty:4,group:'expand'},
+  {id:'cat_catomic',name:'☢️ Mèo Catomic',icon:'☢️',color:'#ff6b35',desc:'[MR] Ghép 5 lá khác nhau để buộc bất kỳ ai bốc bài ngay lập tức!',qty:4,group:'expand'},
+];
+
+const GROUPS=[
+  {id:'all',label:'🃏 Tất Cả'},
+  {id:'special',label:'⭐ Đặc Biệt'},
+  {id:'action',label:'⚡ Hành Động'},
+  {id:'cat',label:'🐱 Bài Mèo'},
+  {id:'expand',label:'🌟 Mở Rộng'},
+];
+
+let S={
+  phase:'setup',pc:4,pnames:[],cfg:{},
+  players:[],curIdx:0,round:1,deckCount:0,bombsLeft:0,
+  log:[],elimOrder:[],
+  tmrSec:60,tmrMax:60,tmrRunning:false,tmrInt:null,
+  reversed:false,activeGrp:'all',
+  history:[]
+};
+
+try{S.history=JSON.parse(localStorage.getItem('mnHist')||'[]');}catch(e){S.history=[];}
+
+function init(){
+  renderCntBtns();renderPlGrid();renderGrpTabs();renderCardsGrid();renderRulesGrid();renderHist();
+}
+
+function renderCntBtns(){
+  const w=document.getElementById('cnt-btns');w.innerHTML='';
+  for(let i=2;i<=8;i++){
+    const b=document.createElement('button');
+    b.className='cbt'+(i===S.pc?' active':'');b.textContent=i;
+    b.onclick=()=>{S.pc=i;renderCntBtns();renderPlGrid();updateCfgDefaults();};
+    w.appendChild(b);
+  }
+}
+
+function renderPlGrid(){
+  const g=document.getElementById('pl-grid');g.innerHTML='';
+  while(S.pnames.length<S.pc)S.pnames.push('');
+  for(let i=0;i<S.pc;i++){
+    const c=COLORS[i];
+    const w=document.createElement('div');w.className='piw';
+    const av=document.createElement('div');av.className='pav';
+    av.style.background=c.bg;av.style.color=c.fg;av.textContent='P'+(i+1);
+    const inp=document.createElement('input');
+    inp.type='text';inp.placeholder='Người chơi '+(i+1);inp.value=S.pnames[i];inp.maxLength=13;
+    inp.oninput=e=>{
+      S.pnames[i]=e.target.value;
+      const t=e.target.value.trim();
+      av.textContent=t?t.slice(0,2).toUpperCase():'P'+(i+1);
+    };
+    inp.oninput({target:inp});
+    w.appendChild(av);w.appendChild(inp);g.appendChild(w);
+  }
+}
+
+function renderGrpTabs(){
+  const w=document.getElementById('grp-tabs');if(!w)return;w.innerHTML='';
+  GROUPS.forEach(g=>{
+    const b=document.createElement('button');
+    b.className='grp-btn'+(g.id===S.activeGrp?' active':'');
+    b.textContent=g.label;
+    b.onclick=()=>{S.activeGrp=g.id;renderGrpTabs();renderCardsGrid();};
+    w.appendChild(b);
+  });
+}
+
+function renderCardsGrid(){
+  const gr=document.getElementById('cards-grid');if(!gr)return;gr.innerHTML='';
+  const list=S.activeGrp==='all'?CARDS:CARDS.filter(c=>c.group===S.activeGrp);
+  list.forEach(card=>{
+    if(S.cfg[card.id]===undefined)S.cfg[card.id]=card.qty;
+    const grpColor={'special':'#ffd23f','action':'#ff6b35','cat':'#c77dff','expand':'#7b61ff'}[card.group]||'#888';
+    const grpLabel={'special':'Đặc biệt','action':'Hành động','cat':'Bài Mèo','expand':'Mở Rộng'}[card.group]||'';
+    const d=document.createElement('div');d.className='ci';
+    d.innerHTML=`<div class="cion" style="background:${card.color}22;border:1.5px solid ${card.color}44">${card.icon}</div>
+      <div class="ci-info">
+        <div class="ci-name">${card.name}</div>
+        <div class="ci-desc">${card.desc.replace('[MR] ','')}</div>
+        <div class="ci-tag" style="background:${grpColor}18;color:${grpColor};border:1px solid ${grpColor}44">${grpLabel}</div>
+      </div>
+      <div class="cq">
+        <button class="qb" onclick="chgQ('${card.id}',-1)">−</button>
+        <div class="qv" id="qv-${card.id}">${S.cfg[card.id]}</div>
+        <button class="qb" onclick="chgQ('${card.id}',+1)">+</button>
+      </div>`;
+    gr.appendChild(d);
+  });
+}
+
+function chgQ(id,d){S.cfg[id]=Math.max(0,(S.cfg[id]||0)+d);const el=document.getElementById('qv-'+id);if(el)el.textContent=S.cfg[id];}
+
+function updateCfgDefaults(){
+  const n=S.pc;
+  S.cfg['bomb']=Math.max(2,n-1);
+  S.cfg['defuse']=n+2;
+  CARDS.forEach(c=>{const el=document.getElementById('qv-'+c.id);if(el)el.textContent=S.cfg[c.id];});
+}
+
+function renderRulesGrid(){
+  const g=document.getElementById('rules-grid');if(!g)return;g.innerHTML='';
+  CARDS.forEach(card=>{
+    const isExp=card.group==='expand';
+    const rc=document.createElement('div');rc.className='rc';
+    rc.innerHTML=`<div class="rch">
+        <div class="rib" style="background:${card.color}22;border:1.5px solid ${card.color}44">${card.icon}</div>
+        <div>
+          <div class="rct">${card.name}</div>
+          <div class="rcq">📦 ${card.qty} lá khuyến nghị</div>
+          ${isExp?'<div class="exp-tag">🌟 Bản mở rộng</div>':''}
+        </div>
+      </div>
+      <div class="rcd">${card.desc.replace('[MR] ','')}</div>`;
+    g.appendChild(rc);
+  });
+}
+
+function pname(i){const n=S.pnames[i];return(n&&n.trim())?n.trim():'Người chơi '+(i+1);}
+
+function startGame(){
+  if(S.pc<2)return;
+  S.players=[];
+  for(let i=0;i<S.pc;i++){
+    S.players.push({
+      idx:i,name:pname(i),color:COLORS[i],alive:true,
+      handSize:4+(S.cfg['defuse']>0?1:0),defuseCount:1,
+      hasStreaking:false,bombInHand:false,drawsNeeded:1,turnsPlayed:0
+    });
+  }
+  S.bombsLeft=S.cfg['bomb']||(S.pc-1);
+  S.deckCount=Math.max(15,Object.values(S.cfg).reduce((a,v)=>a+v,0)-S.pc*5);
+  S.curIdx=0;S.round=1;S.log=[];S.elimOrder=[];S.phase='playing';S.reversed=false;
+  S.tmrSec=S.tmrMax;S.tmrRunning=false;if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}
+  addLog('🎮',`Trận đấu bắt đầu! <span class="hi">${S.pc} người chơi</span>.`);
+  addLog('📦',`~${S.deckCount} lá bài · <span class="dn">${S.bombsLeft} Mèo Nổ</span>.`);
+  switchTab('game');renderGame();
+}
+
+function renderGame(){
+  const wrap=document.getElementById('game-content');
+  if(S.phase!=='playing'&&S.phase!=='ended')return;
+  const alive=S.players.filter(p=>p.alive);
+  const cur=S.players[S.curIdx];
+
+  let html=`<div class="ghdr">
+      <div class="rbadge">🔄 Vòng ${S.round}</div>
+      <div class="dbadges">
+        <div class="dbadge">📦 ~${S.deckCount} lá</div>
+        <div class="dbadge bm">💣 ${S.bombsLeft} Mèo Nổ</div>
+        <div class="dbadge gr">👥 ${alive.length} còn sống</div>
+        <div class="dbadge" style="border-color:${S.reversed?'#ffd23f':'var(--border)'}">
+          ${S.reversed?'↺ Ngược chiều':'↻ Kim đồng hồ'}
+        </div>
+      </div>
+    </div>
+    <div class="tp">
+      <div>
+        <div class="turn-lbl">Đến lượt</div>
+        <div class="turn-nm">👑 ${cur.name}</div>
+        <div class="turn-ex">${cur.drawsNeeded>1?`⚠️ Phải bốc ${cur.drawsNeeded} lần (bị tấn công)`:'Bốc 1 lá để kết thúc lượt'}${cur.hasStreaking?'<br><span style="color:#ff4d6d;font-weight:800;font-size:.8rem">😻 Đang giữ Mèo Nịnh Hót</span>':''}${cur.bombInHand?'<br><span style="color:#ff4d6d;font-weight:800;font-size:.8rem">💣 Đang giữ Mèo Nổ trên tay!</span>':''}</div>
+      </div>
+      <div class="tmr-wrap">
+        <div class="tmr-disp${S.tmrSec<=10&&S.tmrSec>0?' urg':''}" id="tmr-d">${fmtT(S.tmrSec)}</div>
+        <div class="tmr-btns">
+          <button class="tmr-btn${S.tmrRunning?' run':''}" onclick="toggleTmr()" id="tmr-tb">${S.tmrRunning?'⏸ Dừng':'▶ Bắt đầu'}</button>
+          <button class="tmr-btn" onclick="resetTmr()">↺ Reset</button>
+          <select class="tmr-sel" onchange="setTmrMax()">
+            <option value="30"${S.tmrMax===30?' selected':''}>30s</option>
+            <option value="60"${S.tmrMax===60?' selected':''}>60s</option>
+            <option value="90"${S.tmrMax===90?' selected':''}>90s</option>
+            <option value="120"${S.tmrMax===120?' selected':''}>2 phút</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="pgg">`;
+
+  S.players.forEach((p,i)=>{
+    const isCur=i===S.curIdx&&p.alive;
+    html+=`<div class="pc${isCur?' cur':''}${!p.alive?' eli':''}">
+      <div class="pt">
+        <div class="pbav" style="background:${p.color.bg};color:${p.color.fg}">${p.name.slice(0,2).toUpperCase()}</div>
+        <div class="pnm">${p.name}${isCur?' <span class="crown">👑</span>':''}</div>
+      </div>
+      <div class="pstats">
+        <div class="stb"><div class="stl">Lá bài</div><div class="stv" style="color:var(--a2)">${p.handSize}</div></div>
+        <div class="stb"><div class="stl">Bùa HG</div><div class="stv" style="color:var(--a3)">${p.defuseCount}</div></div>
+        <div class="stb"><div class="stl">Nịnh Hót</div><div class="stv" style="color:${p.hasStreaking?'#ff4d6d':'var(--muted)'}">${p.hasStreaking?'✅':'❌'}</div></div>
+      </div>
+      ${p.bombInHand?'<div class="stk-badge">💣 Đang giữ Mèo Nổ!</div>':''}
+      ${p.alive?`<div class="pacts">
+        <button class="ab" onclick="adjH(${i},1)">+🃏</button>
+        <button class="ab" onclick="adjH(${i},-1)">−🃏</button>
+        <button class="ab" onclick="adjD(${i},1)">+🛡️</button>
+        <button class="ab" onclick="adjD(${i},-1)">−🛡️</button>
+        <button class="ab" onclick="toggleStk(${i})" style="border-color:${p.hasStreaking?'#ff4d6d':'var(--border)'}">😻</button>
+      </div>`:''}
+    </div>`;
+  });
+
+  html+=`</div>
+  <div class="sec" style="margin-bottom:1.1rem">
+    <div class="sec-title">⚡ Hành Động Lượt Này</div>
+    <div class="action-grid">
+      <div class="acard" onclick="actDraw()" style="border-color:rgba(6,255,165,.3)"><span class="acard-icon">📥</span><div class="acard-name" style="color:var(--a3)">Bốc Bài</div><div class="acard-desc">Bốc từ đầu & kết thúc lượt</div></div>
+      <div class="acard" onclick="actExplode()" style="border-color:rgba(255,77,109,.3)"><span class="acard-icon">💣</span><div class="acard-name" style="color:#ff4d6d">Mèo Nổ!</div><div class="acard-desc">Bốc trúng lá Mèo Nổ</div></div>
+      <div class="acard" onclick="actSkip()" style="border-color:rgba(255,210,63,.3)"><span class="acard-icon">⏭️</span><div class="acard-name" style="color:var(--a2)">Bỏ Qua</div><div class="acard-desc">Kết thúc lượt, không bốc</div></div>
+      <div class="acard" onclick="actAttack()" style="border-color:rgba(255,77,109,.25)"><span class="acard-icon">⚔️</span><div class="acard-name" style="color:#ff4d6d">Tấn Công</div><div class="acard-desc">Người kế tiếp bốc 2 lần</div></div>
+      <div class="acard" onclick="actTargetedAtk()" style="border-color:rgba(255,77,109,.2)"><span class="acard-icon">🎯</span><div class="acard-name" style="color:#ff4d6d">Tấn Công Chỉ Định</div><div class="acard-desc">Chọn ai bị bốc 2 lần</div></div>
+      <div class="acard" onclick="actBottomDraw()" style="border-color:rgba(6,255,165,.2)"><span class="acard-icon">⬇️</span><div class="acard-name" style="color:var(--a3)">Bốc Từ Đáy</div><div class="acard-desc">Bốc lá dưới cùng bộ bài</div></div>
+      <div class="acard" onclick="actAlterFuture()" style="border-color:rgba(123,97,255,.3)"><span class="acard-icon">✏️</span><div class="acard-name" style="color:#7b61ff">Thay Đổi TL</div><div class="acard-desc">Xem & sắp xếp lại 3 lá trên</div></div>
+      <div class="acard" onclick="actReverse()" style="border-color:rgba(255,210,63,.2)"><span class="acard-icon">🔁</span><div class="acard-name" style="color:var(--a2)">Đảo Chiều</div><div class="acard-desc">Đảo chiều lượt chơi</div></div>
+      <div class="acard" onclick="actNope()" style="border-color:rgba(239,35,60,.3)"><span class="acard-icon">🚫</span><div class="acard-name" style="color:#ef233c">Không!</div><div class="acard-desc">Hủy hành động vừa đánh</div></div>
+      <div class="acard" onclick="actBury()" style="border-color:rgba(128,128,128,.2)"><span class="acard-icon">⚰️</span><div class="acard-name">Chôn Vùi</div><div class="acard-desc">Chèn bài vừa bốc vào bộ bài</div></div>
+    </div>
+  </div>
+  <div class="logw"><div class="log-ttl">📋 Nhật Ký Trận Đấu</div><div>`;
+
+  const rl=[...S.log].reverse().slice(0,60);
+  rl.forEach(e=>{html+=`<div class="le"><div class="lt">${e.t}</div><div class="li">${e.ic}</div><div class="lx">${e.tx}</div></div>`;});
+  html+=`</div></div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap">
+    <button class="btn-s" onclick="showReset()">🔄 Trận Mới</button>
+    <button class="btn-s" onclick="switchTab('rules')">📖 Xem Luật</button>
+    <button class="btn-s" onclick="switchTab('history')">📜 Lịch Sử</button>
+  </div>`;
+
+  wrap.innerHTML=html;
+}
+
+function fmtT(s){const m=Math.floor(s/60),sc=s%60;return m>0?`${m}:${sc.toString().padStart(2,'0')}`:`${sc}s`;}
+
+function toggleTmr(){
+  if(S.tmrRunning){clearInterval(S.tmrInt);S.tmrInt=null;S.tmrRunning=false;}
+  else{
+    S.tmrRunning=true;
+    S.tmrInt=setInterval(()=>{
+      if(S.tmrSec<=0){clearInterval(S.tmrInt);S.tmrRunning=false;updTmr();
+        addLog('⏰',`Hết giờ! <span class="dn">${S.players[S.curIdx].name}</span> hết thời gian!`);return;}
+      S.tmrSec--;updTmr();
+    },1000);
+  }
+  renderGame();
+}
+
+function updTmr(){
+  const d=document.getElementById('tmr-d'),b=document.getElementById('tmr-tb');
+  if(d){d.textContent=fmtT(S.tmrSec);d.className='tmr-disp'+(S.tmrSec<=10&&S.tmrSec>0?' urg':'');}
+  if(b)b.textContent=S.tmrRunning?'⏸ Dừng':'▶ Bắt đầu';
+}
+
+function resetTmr(){if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}S.tmrRunning=false;S.tmrSec=S.tmrMax;renderGame();}
+function setTmrMax(){const s=document.querySelector('.tmr-sel');if(s){S.tmrMax=parseInt(s.value);if(!S.tmrRunning){S.tmrSec=S.tmrMax;renderGame();}}}
+
+function addLog(ic,tx){
+  const n=new Date();
+  const t=[n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>x.toString().padStart(2,'0')).join(':');
+  S.log.push({ic,tx,t});
+}
+
+function nextPlayer(){
+  const cur=S.players[S.curIdx];
+  cur.turnsPlayed++;cur.drawsNeeded=1;
+  if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}
+  S.tmrRunning=false;S.tmrSec=S.tmrMax;
+  const dir=S.reversed?-1:1;let next=S.curIdx;
+  for(let i=1;i<=S.players.length;i++){
+    const ni=((S.curIdx+dir*i)%S.players.length+S.players.length)%S.players.length;
+    if(S.players[ni].alive){next=ni;break;}
+  }
+  S.curIdx=next;S.round++;
+}
+
+function actDraw(){
+  const cur=S.players[S.curIdx];cur.handSize++;if(S.deckCount>0)S.deckCount--;
+  addLog('📥',`<span class="hi">${cur.name}</span> bốc 1 lá. Kết thúc lượt.`);
+  if(cur.drawsNeeded>1){cur.drawsNeeded--;addLog('⚔️',`<span class="dn">${cur.name}</span> cần bốc thêm ${cur.drawsNeeded} lần nữa.`);renderGame();return;}
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function actExplode(){
+  if(S.deckCount>0)S.deckCount--;S.bombsLeft=Math.max(0,S.bombsLeft-1);
+  const cur=S.players[S.curIdx];
+  if(cur.hasStreaking){
+    cur.bombInHand=true;cur.handSize++;
+    addLog('😻',`<span class="hi">${cur.name}</span> bốc 💣 Mèo Nổ nhưng đang giữ 😻 Mèo Nịnh Hót — an toàn! Giữ trên tay.`);
+    if(cur.drawsNeeded>1){cur.drawsNeeded--;renderGame();return;}
+    nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();return;
+  }
+  document.getElementById('mo-exp-txt').innerHTML=`<strong style="color:#ff4d6d">${cur.name}</strong> bốc phải 💣 Mèo Nổ!<br><br>Có bài Bùa Hóa Giải không?`;
+  document.getElementById('mo-explode').classList.add('open');
+}
+
+function confirmDefuse(){
+  const cur=S.players[S.curIdx];
+  if(cur.defuseCount<=0){alert('Không có Bùa Hóa Giải!');confirmElim();return;}
+  cur.defuseCount--;cur.handSize=Math.max(0,cur.handSize-1);
+  addLog('🛡️',`<span class="ok">${cur.name}</span> dùng Bùa Hóa Giải! Mèo Nổ chèn lại bộ bài.`);
+  closeM('mo-explode');nextPlayer();
+  addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function confirmElim(){
+  const cur=S.players[S.curIdx];
+  cur.alive=false;S.elimOrder.push(cur.name);
+  addLog('💀',`<span class="dn">${cur.name}</span> bị loại khỏi trận đấu!`);
+  closeM('mo-explode');
+  const al=S.players.filter(p=>p.alive);
+  if(al.length<=1){if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}S.tmrRunning=false;setTimeout(()=>endGame(al[0]),300);return;}
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function actSkip(){
+  const cur=S.players[S.curIdx];cur.handSize=Math.max(0,cur.handSize-1);
+  if(cur.drawsNeeded>1){cur.drawsNeeded--;addLog('⏭️',`<span class="hi">${cur.name}</span> dùng Bỏ Qua — thoát 1 lần bốc. Còn ${cur.drawsNeeded} lần.`);renderGame();return;}
+  addLog('⏭️',`<span class="hi">${cur.name}</span> dùng Bỏ Qua. Kết thúc lượt không bốc.`);
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function actAttack(){
+  const cur=S.players[S.curIdx];cur.handSize=Math.max(0,cur.handSize-1);
+  addLog('⚔️',`<span class="hi">${cur.name}</span> dùng Tấn Công!`);
+  const dir=S.reversed?-1:1;let next=S.curIdx;
+  for(let i=1;i<=S.players.length;i++){const ni=((S.curIdx+dir*i)%S.players.length+S.players.length)%S.players.length;if(S.players[ni].alive){next=ni;break;}}
+  if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}S.tmrRunning=false;S.tmrSec=S.tmrMax;
+  S.curIdx=next;S.players[next].drawsNeeded=2;
+  addLog('🔄',`Đến lượt <span class="hi">${S.players[next].name}</span> — phải bốc <span class="dn">2 lần</span>!`);renderGame();
+}
+
+function actTargetedAtk(){
+  const list=document.getElementById('mo-atk-list');list.innerHTML='';
+  S.players.forEach((p,i)=>{
+    if(!p.alive||i===S.curIdx)return;
+    const b=document.createElement('button');
+    b.style.cssText=`padding:10px;background:var(--card2);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:border-color .2s;display:flex;align-items:center;gap:10px;width:100%;`;
+    b.innerHTML=`<div style="width:26px;height:26px;border-radius:50%;background:${p.color.bg};color:${p.color.fg};display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0">${p.name.slice(0,2).toUpperCase()}</div>${p.name}`;
+    b.onclick=()=>{
+      const cur=S.players[S.curIdx];cur.handSize=Math.max(0,cur.handSize-1);
+      addLog('🎯',`<span class="hi">${cur.name}</span> dùng Tấn Công Chỉ Định nhắm <span class="dn">${p.name}</span>!`);
+      if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}S.tmrRunning=false;S.tmrSec=S.tmrMax;
+      S.curIdx=i;S.players[i].drawsNeeded=2;
+      closeM('mo-attack');addLog('🔄',`Đến lượt <span class="hi">${p.name}</span> — phải bốc <span class="dn">2 lần</span>!`);renderGame();
+    };
+    b.onmouseenter=()=>b.style.borderColor='var(--accent)';
+    b.onmouseleave=()=>b.style.borderColor='var(--border)';
+    list.appendChild(b);
+  });
+  document.getElementById('mo-attack').classList.add('open');
+}
+
+function actBottomDraw(){
+  const cur=S.players[S.curIdx];cur.handSize++;if(S.deckCount>0)S.deckCount--;
+  addLog('⬇️',`<span class="hi">${cur.name}</span> dùng Bốc Từ Đáy.`);
+  if(cur.drawsNeeded>1){cur.drawsNeeded--;renderGame();return;}
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function actAlterFuture(){
+  const cur=S.players[S.curIdx];cur.handSize=Math.max(0,cur.handSize-1);
+  addLog('✏️',`<span class="hi">${cur.name}</span> dùng Thay Đổi Tương Lai — xem và sắp xếp lại 3 lá trên cùng.`);renderGame();
+}
+
+function actReverse(){
+  const cur=S.players[S.curIdx];cur.handSize=Math.max(0,cur.handSize-1);
+  S.reversed=!S.reversed;
+  addLog('🔁',`<span class="hi">${cur.name}</span> dùng Đảo Chiều! Chiều lượt → <span class="hi">${S.reversed?'ngược chiều kim đồng hồ':'chiều kim đồng hồ'}</span>.`);
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function actNope(){addLog('🚫',`Ai đó dùng <span class="dn">Không!</span> — hủy hành động vừa thực hiện.`);renderGame();}
+
+function actBury(){
+  const cur=S.players[S.curIdx];
+  addLog('⚰️',`<span class="hi">${cur.name}</span> dùng Chôn Vùi — chèn bài vừa bốc vào vị trí bí mật.`);
+  nextPlayer();addLog('🔄',`Đến lượt <span class="hi">${S.players[S.curIdx].name}</span>.`);renderGame();
+}
+
+function toggleStk(i){
+  S.players[i].hasStreaking=!S.players[i].hasStreaking;
+  if(!S.players[i].hasStreaking)S.players[i].bombInHand=false;
+  addLog('😻',`<span class="hi">${S.players[i].name}</span> ${S.players[i].hasStreaking?'bắt đầu giữ 😻 Mèo Nịnh Hót':'bỏ Mèo Nịnh Hót'}.`);renderGame();
+}
+function adjH(i,d){S.players[i].handSize=Math.max(0,S.players[i].handSize+d);renderGame();}
+function adjD(i,d){S.players[i].defuseCount=Math.max(0,S.players[i].defuseCount+d);renderGame();}
+
+function endGame(winner){
+  S.phase='ended';addLog('🏆',`<span class="ok">${winner.name}</span> chiến thắng! 🎉`);
+  const rec={winner:winner.name,players:S.players.map(p=>p.name),eliminated:[...S.elimOrder],
+    rounds:S.round,date:new Date().toLocaleDateString('vi-VN')+' '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
+  S.history.unshift(rec);if(S.history.length>20)S.history=S.history.slice(0,20);
+  try{localStorage.setItem('mnHist',JSON.stringify(S.history));}catch(e){}
+  spawnConfetti();
+  document.getElementById('mo-win-nm').textContent='🏆 '+winner.name+' chiến thắng!';
+  document.getElementById('mo-winner').classList.add('open');renderGame();
+}
+
+function spawnConfetti(){
+  const cls=['#ff6b35','#ffd23f','#06ffa5','#ff4d6d','#7b61ff','#c77dff'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');e.className='cfp';
+      e.style.left=Math.random()*100+'vw';e.style.top='-10px';
+      e.style.background=cls[Math.floor(Math.random()*cls.length)];
+      e.style.animationDelay=Math.random()+'s';
+      e.style.width=(7+Math.random()*9)+'px';e.style.height=(7+Math.random()*9)+'px';
+      document.body.appendChild(e);setTimeout(()=>e.remove(),4000);
+    },i*25);
+  }
+}
+
+function showReset(){document.getElementById('mo-reset').classList.add('open');}
+function doReset(){closeM('mo-reset');resetGame();}
+function resetGame(){
+  closeM('mo-winner');if(S.tmrInt){clearInterval(S.tmrInt);S.tmrInt=null;}
+  S.phase='setup';S.tmrRunning=false;S.tmrSec=S.tmrMax;switchTab('setup');renderPlGrid();
+}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+
+function switchTab(tab){
+  const order=['setup','game','rules','history'];
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',order[i]===tab));
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',order[i]===tab));
+  if(tab==='game'&&(S.phase==='playing'||S.phase==='ended'))renderGame();
+  if(tab==='history')renderHist();
+  if(tab==='rules')renderRulesGrid();
+}
+
+function renderHist(){
+  const el=document.getElementById('hist-content');if(!el)return;
+  if(S.history.length===0){el.innerHTML='<div class="hempty">🐱 Chưa có trận đấu nào.<br>Hãy bắt đầu chơi nhé!</div>';return;}
+  let h='<div class="hlist">';
+  S.history.forEach(g=>{
+    h+=`<div class="hi-card"><div class="hi-top"><div class="hw-badge">🏆 ${g.winner}</div><div class="hm">${g.date} · Vòng ${g.rounds}</div></div>
+    <div class="hps">${g.players.map(n=>`<div class="hpt${n===g.winner?' win':''}">${n===g.winner?'👑 ':''}${n}</div>`).join('')}</div></div>`;
+  });
+  el.innerHTML=h+'</div>';
+}
+
+function clearHistory(){
+  if(confirm('Xóa toàn bộ lịch sử trận đấu?')){S.history=[];try{localStorage.removeItem('mnHist');}catch(e){}renderHist();}
+}
+
+init();updateCfgDefaults();
+</script>
+</body>
+</html>
